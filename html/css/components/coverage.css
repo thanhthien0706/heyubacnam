@@ -1,0 +1,123 @@
+.coverage__inner {
+  grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr);
+  align-items: center;
+  gap: max(2.5rem,min(5vw,4.5rem));
+  display: grid;
+}
+
+.coverage__tag {
+  transform: rotate(1.2deg);
+}
+
+@media (max-width:960px) {
+  .coverage__inner {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .coverage__tag {
+    max-width: 30rem;
+    transform: none;
+  }
+}
+
+.coverage .line {
+  grid-template-columns: repeat(3,1fr);
+  display: grid;
+}
+
+.coverage .line__stop {
+  flex-direction: column;
+  padding-top: 2.75rem;
+  display: flex;
+  position: relative;
+}
+
+.coverage .line__stop:before {
+  content: "";
+  border-top: 2px dashed var(--ink);
+  position: absolute;
+  top: .6rem;
+  left: 0;
+  right: 0;
+}
+
+.coverage .line__stop:last-child:before {
+  width: 0;
+  right: auto;
+}
+
+.coverage .line__stop:not(:last-child):after {
+  content: "⇄";
+  background: var(--paper);
+  color: var(--orange);
+  padding-inline-start: .6rem;
+  padding-inline-end: .6rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.4;
+  position: absolute;
+  top: -.45rem;
+  left: 50%;
+  transform: translate(-50%);
+}
+
+.coverage .line__dot {
+  border: 2px solid var(--ink);
+  background: var(--orange);
+  border-radius: 50%;
+  width: 1.35rem;
+  height: 1.35rem;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.coverage .line__code {
+  font-family: var(--font-display);
+  font-size: max(2.5rem,min(5vw,3.75rem));
+  font-weight: 800;
+  line-height: 1;
+}
+
+.coverage .line__name {
+  margin-top: .25rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.coverage .line__area {
+  color: var(--muted);
+}
+
+@media (max-width:640px) {
+  .coverage .line {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .coverage .line__stop {
+    padding: 0 0 2.75rem 2.75rem;
+  }
+  .coverage .line__stop:last-child {
+    padding-bottom: 0;
+  }
+  .coverage .line__stop:before {
+    border-top: 0;
+    border-left: 2px dashed var(--ink);
+    top: .6rem;
+    bottom: 0;
+    left: .6rem;
+    right: auto;
+  }
+  .coverage .line__stop:last-child:before {
+    border-left: 0;
+    width: auto;
+  }
+  .coverage .line__stop:not(:last-child):after {
+    padding: .1rem 0;
+    top: auto;
+    bottom: .35rem;
+    left: .68rem;
+    transform: translate(-50%)rotate(90deg);
+  }
+  .coverage .line__dot {
+    top: .6rem;
+  }
+}

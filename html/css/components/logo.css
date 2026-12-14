@@ -1,0 +1,13 @@
+.logo {
+  flex: 0 auto;
+  width: 18.75rem;
+  min-width: 0;
+  max-width: 100%;
+  display: block;
+}
+
+.logo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}

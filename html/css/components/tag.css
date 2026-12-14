@@ -1,0 +1,265 @@
+.tag {
+  background: var(--white);
+  border: 2px solid var(--ink);
+  box-shadow: 10px 10px 0 var(--ink);
+  border-radius: 12px;
+  position: relative;
+}
+
+.tag > * {
+  padding: 1.1rem 1.4rem;
+}
+
+.tag > * + * {
+  border-top: 2px dashed var(--line);
+}
+
+.tag__top {
+  align-items: center;
+  gap: .75rem;
+  display: flex;
+}
+
+.tag__hole {
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  border-radius: 50%;
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.tag__title,
+.tag legend,
+.tag__times-label {
+  font-family: var(--font-display);
+  font-size: .9375rem;
+  font-weight: 700;
+}
+
+.tag__title {
+  flex: 1;
+}
+
+.tag__sticker {
+  background: var(--orange);
+  color: var(--ink-deep);
+  font-family: var(--font-display);
+  padding: .2rem .7rem;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.4;
+  transform: rotate(-4deg);
+}
+
+.tag__pick {
+  gap: .9rem;
+  display: grid;
+}
+
+.tag legend {
+  color: var(--muted);
+  margin-bottom: .45rem;
+}
+
+.tag__opts {
+  grid-template-columns: repeat(3,1fr);
+  gap: .5rem;
+  display: grid;
+}
+
+.tag__opts label {
+  cursor: pointer;
+}
+
+.tag__opts span {
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  text-align: center;
+  padding: .55rem .25rem;
+  font-size: .9375rem;
+  font-weight: 600;
+  transition: background-color .15s,border-color .15s;
+  display: block;
+}
+
+.tag__opts label:hover span {
+  border-color: var(--ink);
+}
+
+.tag__opts input:checked + span {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--white);
+}
+
+.tag__opts input:focus-visible + span {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.tag__route {
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  display: grid;
+}
+
+.tag__stop {
+  flex-direction: column;
+  display: flex;
+}
+
+.tag__stop--to {
+  text-align: right;
+}
+
+.tag__code {
+  font-family: var(--font-display);
+  font-size: max(2.25rem,min(7vw,3.25rem));
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.tag__city {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.tag__flight {
+  height: 2rem;
+  position: relative;
+}
+
+.tag__flight:before {
+  content: "";
+  border-top: 2px dashed var(--ink);
+  position: absolute;
+  top: 50%;
+  bottom: auto;
+  left: 0;
+  right: 0;
+}
+
+.tag__plane {
+  background: var(--white);
+  width: 2rem;
+  height: 2rem;
+  color: var(--orange);
+  padding: .2rem;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+}
+
+.js .tag__plane:not(.is-flying) {
+  opacity: 0;
+}
+
+.tag__plane.is-flying {
+  animation: .7s cubic-bezier(.2,.7,.2,1) both fly;
+}
+
+@keyframes fly {
+  0% {
+    opacity: 0;
+    left: 0;
+  }
+}
+
+.tag__times-label {
+  color: var(--muted);
+  margin-bottom: .5rem;
+}
+
+.tag__times li {
+  grid-template-columns: 5.25rem 1fr auto;
+  align-items: baseline;
+  gap: .75rem;
+  padding-block-start: .35rem;
+  padding-block-end: .35rem;
+  display: grid;
+}
+
+.tag__times li + li {
+  border-top: 1px solid var(--line);
+}
+
+.tag__time {
+  font-family: var(--font-display);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.tag__day {
+  color: var(--muted);
+  font-size: .9375rem;
+}
+
+.tag__svc {
+  text-align: right;
+  font-size: .9375rem;
+  font-weight: 600;
+}
+
+.tag__foot {
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  display: flex;
+}
+
+.tag__barcode {
+  background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px, var(--ink) 5px 9px, transparent 9px 11px, var(--ink) 11px 12px, transparent 12px 16px);
+  flex: none;
+  width: 7rem;
+  height: 2.25rem;
+}
+
+.tag__quote {
+  -webkit-text-decoration-color: var(--orange);
+  text-decoration-color: var(--orange);
+  text-underline-offset: .3em;
+  align-items: center;
+  gap: .4rem;
+  font-weight: 600;
+  text-decoration-thickness: 2px;
+  display: inline-flex;
+}
+
+.tag__quote svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  transition: transform .15s;
+}
+
+.tag__quote:hover svg {
+  transform: translate(3px);
+}
+
+@media (max-width:480px) {
+  .tag {
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  .tag > * {
+    padding-inline-start: 1rem;
+    padding-inline-end: 1rem;
+  }
+  .tag__times li {
+    grid-template-columns: 5rem 1fr;
+  }
+  .tag__time {
+    grid-row: span 2;
+    font-size: 1.45rem;
+  }
+  .tag__svc {
+    text-align: left;
+  }
+  .tag__barcode {
+    width: 4.5rem;
+  }
+}

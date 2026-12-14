@@ -1,0 +1,204 @@
+.quote {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.quote__inner {
+  grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr);
+  align-items: start;
+  gap: max(2rem,min(5vw,4.5rem));
+  display: grid;
+}
+
+.quote .label {
+  color: #aab6dc;
+}
+
+.quote__copy p {
+  color: #c9d2ee;
+  margin-top: 1rem;
+  font-size: 1.0625rem;
+}
+
+.quote__phone {
+  width: -moz-fit-content;
+  width: fit-content;
+  color: var(--yellow);
+  font-family: var(--font-display);
+  margin-block-start: 1.5rem;
+  margin-block-end: 1.25rem;
+  font-size: max(2.1rem,min(4.6vw,3rem));
+  font-weight: 800;
+  line-height: 1.15;
+  text-decoration: none;
+  display: block;
+}
+
+.quote__phone:hover {
+  text-underline-offset: .15em;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+}
+
+.quote .form {
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 10px 10px 0 var(--ink-deep);
+  border-radius: 12px;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 1.1rem;
+  padding: max(1.25rem,min(3vw,2rem));
+  display: grid;
+}
+
+.quote .field--wide {
+  grid-column: 1/-1;
+}
+
+.quote .field label {
+  font-family: var(--font-display);
+  margin-bottom: .4rem;
+  font-size: .9375rem;
+  font-weight: 700;
+  display: block;
+}
+
+.quote .field label span {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.quote .field input,
+.quote .field select,
+.quote .field textarea {
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  width: 100%;
+  min-height: 3rem;
+  color: var(--ink);
+  font: inherit;
+  padding: .65rem .8rem;
+}
+
+.quote .field textarea {
+  resize: vertical;
+}
+
+.quote .field *::placeholder {
+  color: #7c86ad;
+}
+
+.quote .field input:hover,
+.quote .field select:hover,
+.quote .field textarea:hover {
+  border-color: var(--ink);
+}
+
+.quote .field *[aria-invalid=true] {
+  border-color: var(--error);
+}
+
+.quote .field__error {
+  color: var(--error);
+  margin-top: .35rem;
+  font-size: .875rem;
+}
+
+.quote .form__foot {
+  flex-direction: column;
+  align-items: center;
+  gap: .9rem;
+  display: flex;
+}
+
+.quote .form__status {
+  text-align: center;
+  font-size: .9375rem;
+}
+
+.quote .form__status:empty {
+  display: none;
+}
+
+.quote .form__status[data-kind=error] {
+  color: var(--error);
+}
+
+.quote .form__status a {
+  font-weight: 600;
+}
+
+@media (max-width:860px) {
+  .quote__inner {
+    grid-template-columns: minmax(0,1fr);
+  }
+}
+
+@media (max-width:480px) {
+  .quote .form {
+    box-shadow: 6px 6px 0 var(--ink-deep);
+    grid-template-columns: minmax(0,1fr);
+  }
+  .quote .form__foot .btn {
+    width: 100%;
+  }
+}
+
+/* 3 nhóm ô của form đặt lịch */
+.quote .form__group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 1.1rem;
+}
+
+.quote .form__group legend {
+  float: left; /* cho legend nằm trong lưới như một hàng bình thường */
+  grid-column: 1 / -1;
+  width: 100%;
+  padding-bottom: .4rem;
+  border-bottom: 2px solid var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+
+.quote .field .form__consent {
+  display: flex;
+  align-items: flex-start;
+  gap: .6rem;
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.quote .field .form__consent input {
+  flex: none;
+  width: 1.15rem;
+  min-height: 1.15rem;
+  height: 1.15rem;
+  margin-top: .2rem;
+  padding: 0;
+  accent-color: var(--ink);
+}
+
+.quote .field .form__consent span {
+  color: var(--ink);
+}
+
+.quote [data-optional][hidden] {
+  display: none;
+}
+
+.quote .form__status {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .quote .form__group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

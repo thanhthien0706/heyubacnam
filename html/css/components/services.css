@@ -1,0 +1,114 @@
+.services {
+  background: var(--ink-deep);
+  color: var(--white);
+}
+
+.services .label,
+.services .section-head p {
+  color: #aab6dc;
+}
+
+.services .board__row {
+  border-top: 1px solid #ffffff2e;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.5fr);
+  align-items: center;
+  gap: max(1.25rem,min(4vw,4rem));
+  padding-block-start: 1.75rem;
+  padding-block-end: 1.75rem;
+  display: grid;
+}
+
+.services .board__row:last-child {
+  border-bottom: 1px solid #ffffff2e;
+}
+
+.services .board__name h3 {
+  font-size: max(1.3rem,min(2.4vw,1.65rem));
+}
+
+.services .board__name p {
+  color: #c9d2ee;
+  margin-top: .4rem;
+}
+
+.services .board__trip {
+  --stop-size: clamp(1.6rem, 3.4vw, 2.4rem);
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  display: grid;
+}
+
+.services .board__stop--to {
+  padding-left: max(2.25rem,min(5vw,4rem));
+  position: relative;
+}
+
+.services .board__stop--to:before {
+  content: "→";
+  left: 0;
+  top: calc(1.75rem + var(--stop-size) * .6);
+  color: #c9d2ee;
+  font-size: 1.5rem;
+  line-height: 1;
+  transition: translate .25s,color .25s;
+  position: absolute;
+  transform: translateY(-50%);
+}
+
+.services .board__row:hover .board__stop--to:before {
+  color: var(--yellow);
+  translate: .4rem;
+}
+
+.services .board__stop dt {
+  font-family: var(--font-display);
+  color: #aab6dc;
+  margin-bottom: .2rem;
+  font-size: .9375rem;
+  font-weight: 700;
+}
+
+.services .board__stop dd {
+  flex-direction: column;
+  display: flex;
+}
+
+.services .board__stop strong {
+  font-family: var(--font-display);
+  font-size: var(--stop-size);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.services .board__stop span {
+  color: #c9d2ee;
+  font-size: .9375rem;
+}
+
+.services .board__stop--to strong {
+  color: var(--yellow);
+}
+
+.services__foot {
+  color: #c9d2ee;
+  margin-top: 2rem;
+}
+
+.services__foot a {
+  color: var(--yellow);
+  text-underline-offset: .3em;
+  margin-left: .35rem;
+  font-weight: 600;
+}
+
+@media (max-width:860px) {
+  .services .board__row {
+    grid-template-columns: minmax(0,1fr);
+    gap: .9rem;
+  }
+}
+
+.services__foot a + a {
+  margin-left: 1.25rem;
+}

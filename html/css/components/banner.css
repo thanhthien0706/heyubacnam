@@ -1,0 +1,17 @@
+.banner {
+  background: var(--white);
+  padding-block-start: max(1.25rem,min(3vw,2.5rem));
+  padding-block-end: max(1.25rem,min(3vw,2.5rem));
+}
+
+.banner img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (max-width:640px) {
+  .banner .wrap {
+    width: 100%;
+  }
+}

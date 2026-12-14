@@ -1,0 +1,127 @@
+.float {
+  --zalo: #0068ff;
+  z-index: 50;
+  gap: 1rem;
+  display: grid;
+  position: fixed;
+  bottom: 1.75rem;
+  right: max(1rem,min(2vw,1.75rem));
+}
+
+.float__btn {
+  border: 2px solid var(--ink-deep);
+  width: 3.5rem;
+  height: 3.5rem;
+  box-shadow: 3px 3px 0 var(--ink-deep);
+  border-radius: 50%;
+  place-items: center;
+  text-decoration: none;
+  transition: transform .15s,box-shadow .15s;
+  display: grid;
+  position: relative;
+}
+
+.float__btn:hover {
+  box-shadow: 5px 5px 0 var(--ink-deep);
+  transform: translate(-2px,-2px);
+}
+
+.float__btn:active {
+  box-shadow: none;
+  transform: none;
+}
+
+.float__btn--call {
+  background: var(--orange);
+  color: var(--ink-deep);
+}
+
+.float__btn--zalo {
+  background: var(--zalo);
+  color: var(--white);
+  font-family: var(--font-display);
+  letter-spacing: -.01em;
+  font-size: .95rem;
+  font-weight: 800;
+}
+
+.float__icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.float__btn--call:before {
+  content: "";
+  z-index: -1;
+  border: 2px solid var(--orange);
+  border-radius: 50%;
+  animation: 1.8s ease-out infinite float-ring;
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  left: -2px;
+  right: -2px;
+}
+
+.float__btn--call .float__icon {
+  animation: 1.8s ease-in-out infinite float-shake;
+}
+
+.float__tip {
+  border-radius: var(--radius);
+  background: var(--ink-deep);
+  color: var(--white);
+  font-family: var(--font-body);
+  letter-spacing: 0;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  padding: .4rem .75rem;
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.3;
+  transition: opacity .15s,transform .15s;
+  position: absolute;
+  top: 50%;
+  right: calc(100% + .85rem);
+  transform: translate(.4rem,-50%);
+}
+
+.float__btn:hover .float__tip {
+  opacity: 1;
+  transform: translateY(-50%);
+}
+
+.float__btn:focus-visible .float__tip {
+  opacity: 1;
+  transform: translateY(-50%);
+}
+
+@keyframes float-ring {
+  0% {
+    opacity: .9;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.75);
+  }
+}
+
+@keyframes float-shake {
+  0%,40%,to {
+    transform: rotate(0);
+  }
+  8%,24% {
+    transform: rotate(-14deg);
+  }
+  16%,32% {
+    transform: rotate(14deg);
+  }
+}
+
+@media (max-width:720px) {
+  .float {
+    display: none;
+  }
+}

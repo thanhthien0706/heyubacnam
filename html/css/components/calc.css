@@ -1,0 +1,130 @@
+/* Trang tính cước */
+.calc [hidden] {
+  display: none;
+}
+
+.calc__inner {
+  max-width: 52rem;
+}
+
+.calc h1 {
+  font-size: max(2rem, min(4.2vw, 3rem));
+}
+
+.calc__intro {
+  color: var(--muted);
+  margin-top: .75rem;
+  font-size: 1.0625rem;
+}
+
+.calc__demo {
+  margin-top: 1.5rem;
+  padding: .75rem 1rem;
+  border-radius: var(--radius);
+  background: var(--yellow);
+  color: var(--ink-deep);
+}
+
+.calc__form,
+.calc__result {
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 6px 6px 0 var(--ink);
+  margin-top: 2rem;
+  padding: max(1.25rem, min(3vw, 2rem));
+}
+
+.calc__form {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.calc__field {
+  grid-column: span 3;
+}
+
+.calc__field--small {
+  grid-column: span 2;
+}
+
+.calc__wide {
+  grid-column: 1 / -1;
+}
+
+.calc__form label {
+  display: block;
+  margin-bottom: .4rem;
+  font-family: var(--font-display);
+  font-size: .9375rem;
+  font-weight: 700;
+}
+
+.calc__form input,
+.calc__form select {
+  width: 100%;
+  min-height: 3rem;
+  padding: .65rem .8rem;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+}
+
+.calc__form [aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.calc__hint {
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.calc__message {
+  color: var(--error);
+}
+
+.calc__message:empty {
+  display: none;
+}
+
+.calc__label {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.calc__price {
+  font-family: var(--font-display);
+  font-size: max(2.25rem, min(7vw, 3.25rem));
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.calc__note {
+  margin-top: .75rem;
+  color: var(--muted);
+  font-size: .9375rem;
+}
+
+.calc__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .9rem;
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 540px) {
+  .calc__field {
+    grid-column: 1 / -1;
+  }
+
+  .calc__field--small {
+    grid-column: span 2;
+  }
+
+  .calc__actions .btn {
+    flex: 1 1 100%;
+  }
+}

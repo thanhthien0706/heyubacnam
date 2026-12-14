@@ -1,0 +1,188 @@
+/* Trang tra cứu vận đơn */
+.track [hidden] {
+  display: none;
+}
+
+.track__inner {
+  max-width: 52rem;
+}
+
+.track h1 {
+  font-size: max(2rem, min(4.2vw, 3rem));
+}
+
+.track__intro {
+  color: var(--muted);
+  margin-top: .75rem;
+  font-size: 1.0625rem;
+}
+
+.track__form,
+.track__result {
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 6px 6px 0 var(--ink);
+  margin-top: 2rem;
+  padding: max(1.25rem, min(3vw, 2rem));
+}
+
+.track__form label {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  margin-bottom: .4rem;
+}
+
+.track__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .9rem;
+}
+
+.track__row input {
+  flex: 1 1 14rem;
+  min-width: 0;
+  min-height: 3.25rem;
+  padding: .65rem .8rem;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.track__row input::placeholder {
+  color: #7c86ad;
+  font-weight: 400;
+  text-transform: none;
+}
+
+.track__row input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.track__row .btn {
+  flex: 0 0 auto;
+}
+
+.track__message {
+  margin-top: .75rem;
+  color: var(--error);
+}
+
+.track__message:empty {
+  display: none;
+}
+
+.track__demo {
+  margin-top: 1rem;
+  padding: .75rem 1rem;
+  border-radius: var(--radius);
+  background: var(--yellow);
+  color: var(--ink-deep);
+  font-size: .9375rem;
+}
+
+.track__code {
+  font-size: 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+.track__route {
+  color: var(--muted);
+}
+
+.track__steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 1.75rem;
+}
+
+.track__step {
+  position: relative;
+  padding: 2.25rem .5rem 0 0;
+  color: var(--muted);
+}
+
+/* chấm tròn */
+.track__step::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 1.35rem;
+  height: 1.35rem;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--white);
+}
+
+/* đường nối sang bước sau */
+.track__step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: .6rem;
+  left: 1.35rem;
+  right: 0;
+  border-top: 2px dashed var(--line);
+}
+
+.track__step strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+}
+
+.track__step span {
+  font-size: .875rem;
+}
+
+.track__step.is-done,
+.track__step.is-current {
+  color: var(--ink);
+}
+
+.track__step.is-done::before {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.track__step.is-done::after {
+  border-color: var(--ink);
+}
+
+.track__step.is-current::before {
+  border-color: var(--ink);
+  background: var(--orange);
+}
+
+@media (max-width: 640px) {
+  .track__row .btn {
+    flex: 1 1 100%;
+  }
+
+  .track__steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .track__step {
+    min-height: 4rem;
+    padding: 0 0 1rem 2.25rem;
+  }
+
+  .track__step:not(:last-child)::after {
+    top: 1.35rem;
+    bottom: 0;
+    left: .6rem;
+    right: auto;
+    border-top: 0;
+    border-left: 2px dashed var(--line);
+  }
+
+  .track__step.is-done::after {
+    border-color: var(--ink);
+  }
+}

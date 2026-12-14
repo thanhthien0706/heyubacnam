@@ -1,0 +1,21 @@
+:root {
+  --ink: #16235c;
+  --ink-deep: #0d1638;
+  --paper: #eef2fa;
+  --white: #fff;
+  --orange: #ff5a1f;
+  --yellow: #ffc72c;
+  --line: #c5cfe6;
+  --muted: #55608a;
+  --error: #b3261e;
+  --font-display: "Nunito Variable", "Be Vietnam Pro", system-ui, sans-serif;
+  --font-body: "Be Vietnam Pro", system-ui, sans-serif;
+  --radius: 6px;
+  --sticky-bar: 0px;
+}
+
+@media (max-width:720px) {
+  :root {
+    --sticky-bar: 4.25rem;
+  }
+}
