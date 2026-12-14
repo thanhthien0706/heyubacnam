@@ -315,3 +315,15 @@
 .header__nav a[aria-current="page"] {
   border-bottom-color: var(--orange);
 }
+
+/* lấp khe hở giữa mục menu và bảng xổ xuống để rê chuột không bị mất */
+@media (min-width: 861px) {
+  .header__sub::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    left: 0;
+    height: .9rem;
+  }
+}

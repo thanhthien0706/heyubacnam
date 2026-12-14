@@ -55,6 +55,30 @@
     });
   });
 
+  // Máy tính có chuột: rê vào là mở, rê ra là đóng
+  const hover = window.matchMedia('(min-width: 861px) and (hover: hover)');
+  menus.forEach((menu) => {
+    let timer;
+    menu.addEventListener('mouseenter', () => {
+      if (!hover.matches) return;
+      clearTimeout(timer);
+      menu.open = true;
+      closeMenus(menu);
+    });
+    menu.addEventListener('mouseleave', () => {
+      if (!hover.matches) return;
+      // chờ một chút để lỡ tay lệch chuột thì menu không tắt ngay
+      timer = setTimeout(() => { menu.open = false; }, 150);
+    });
+    // Đã mở bằng hover thì bấm chuột không đóng lại. Bàn phím (detail = 0) vẫn bật/tắt như cũ.
+    menu.querySelector('summary').addEventListener('click', (event) => {
+      if (hover.matches && event.detail > 0) {
+        event.preventDefault();
+        menu.open = true;
+      }
+    });
+  });
+
   // Xoay ngang màn hình hoặc phóng to cửa sổ: trả menu về trạng thái đóng
   window.matchMedia('(max-width: 860px)').addEventListener('change', () => setOpen(false));
 })();
