@@ -297,3 +297,21 @@
     clip-path: inset(50%);
   }
 }
+
+/* đang ở trang dịch vụ */
+.header__menu[data-current] summary {
+  border-bottom-color: var(--orange);
+}
+
+.header__sub a {
+  white-space: nowrap;
+}
+
+.header__nav .header__sub a[aria-current="page"] {
+  background: var(--paper);
+  font-weight: 700;
+}
+
+.header__nav a[aria-current="page"] {
+  border-bottom-color: var(--orange);
+}
