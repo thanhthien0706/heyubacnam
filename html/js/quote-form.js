@@ -1,14 +1,12 @@
 // Form đặt lịch lấy hàng.
-//
-// data-endpoint có link (Google Apps Script): gửi đơn thẳng về bên nhận.
-// data-endpoint rỗng: sao chép nội dung đơn và mở Zalo để khách dán gửi.
+// BẢN DEMO: không gửi đơn đi đâu, chỉ kiểm tra dữ liệu và hiện tóm tắt đơn.
 //
 // Gói "Cần tư vấn thêm" chỉ bắt buộc tên, số điện thoại, tuyến và đồng ý điều khoản.
 (() => {
   const form = document.querySelector('[data-quote-form]');
   if (!form) return;
 
-  const { endpoint = '', zalo = '', hotline = '', site = '' } = form.dataset;
+  const { hotline = '' } = form.dataset;
   const status = form.querySelector('[data-status]');
   const button = form.querySelector('button[type="submit"]');
   const field = (name) => form.elements.namedItem(name);
@@ -17,8 +15,6 @@
 
   // Giờ lấy hàng muộn nhất của mỗi gói
   const CUTOFF = { 'trong-ngay': 9, 'hoa-toc-8h': 15, nhanh: 20 };
-  const buttonLabel = endpoint ? 'Đặt lịch lấy hàng' : 'Tạo đơn và gửi qua Zalo';
-  button.textContent = buttonLabel;
 
   // Ngày giờ hiện tại theo giờ Việt Nam
   const now = () => {
@@ -44,16 +40,9 @@
     }
   };
 
-  const setStatus = (kind, message, link) => {
+  const setStatus = (kind, message) => {
     status.textContent = message;
     status.dataset.kind = kind;
-    if (!link) return;
-    const anchor = document.createElement('a');
-    anchor.href = link.href;
-    anchor.target = '_blank';
-    anchor.rel = 'noopener';
-    anchor.textContent = link.text;
-    status.append(' ', anchor);
   };
 
   const phoneError = (name, required) => {
@@ -128,7 +117,6 @@
   };
 
   const toText = (order) => [
-    [`Đơn gửi hàng – ${site}`],
     ['Người gửi', `${order.name} – ${order.phone}`],
     ['Lấy tại', order.pickupAddress],
     ['Giờ lấy', [order.pickupSlot, order.pickupDate].filter(Boolean).join(', ngày ')],
@@ -142,43 +130,10 @@
     .map((line) => line.join(': '))
     .join('\n');
 
-  const sendByZalo = async (order) => {
-    const text = toText(order);
-    const link = { href: zalo, text: 'Mở Zalo' };
-    // Mở ngay trong lúc còn thao tác bấm, tránh bị trình duyệt chặn
-    const copy = navigator.clipboard?.writeText(text);
-    const opened = window.open(zalo, '_blank');
-    if (opened) opened.opener = null;
-    try {
-      if (!copy) throw new Error('No clipboard');
-      await copy;
-      setStatus('ok', 'Đơn chưa được gửi. Nội dung đã sao chép, Quý khách vui lòng dán vào khung chat Zalo và bấm gửi.', link);
-    } catch {
-      setStatus('ok', `Đơn chưa được gửi. Quý khách vui lòng chép nội dung dưới đây và gửi qua Zalo:\n\n${text}\n\n`, link);
-    }
-  };
-
-  const sendOnline = async (order) => {
-    button.disabled = true;
-    button.textContent = 'Đang gửi…';
-    try {
-      // text/plain để trình duyệt không gửi preflight, Apps Script không hỗ trợ preflight
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ botcheck: field('botcheck').checked, ...order }),
-      });
-      const result = await response.json();
-      if (!response.ok || !result.success) throw new Error(result.message);
-      form.reset();
-      syncRequired();
-      setStatus('ok', `Đã nhận đơn. Chúng tôi sẽ liên hệ xác nhận qua số ${order.phone}.`);
-    } catch {
-      setStatus('error', `Chưa gửi được đơn. Quý khách vui lòng thử lại hoặc gọi hotline ${hotline}.`);
-    } finally {
-      button.disabled = false;
-      button.textContent = buttonLabel;
-    }
+  const showDemo = (order) => {
+    form.reset();
+    syncRequired();
+    setStatus('ok', `Đặt lịch thành công (bản demo, đơn chưa được gửi đi). Cần gửi hàng thật, Quý khách vui lòng gọi ${hotline}.\n\n${toText(order)}`);
   };
 
   // Điền sẵn khi khách đi từ trang khác (index.html?from=HAN&to=SGN&...)
@@ -210,7 +165,6 @@
     event.preventDefault();
     setStatus('', '');
     if (!validate()) return;
-    if (endpoint) sendOnline(collect());
-    else sendByZalo(collect());
+    showDemo(collect());
   });
 })();
